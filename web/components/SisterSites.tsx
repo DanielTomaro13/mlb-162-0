@@ -33,7 +33,7 @@ type SiteKey = "afl" | "nrl" | "mlb" | "nba" | "f1" | "football";
 export default function SisterSites({ active }: { active: SiteKey }) {
   return (
     <div className="sister-bar" role="navigation" aria-label="Sister sites">
-      <span style={{ color: "var(--muted)", marginRight: 2, fontWeight: 700, fontSize: ".7rem" }}>
+      <span className="sister-label">
         THE 0 SERIES ·
       </span>
       {SITES.map((s) =>

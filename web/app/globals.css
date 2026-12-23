@@ -140,7 +140,7 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
 .sister-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center; /* start-align when the strip overflows */
   gap: 4px;
   font-size: 0.74rem;
   letter-spacing: 0.02em;
@@ -152,12 +152,21 @@ a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent
   scrollbar-width: none;
 }
 .sister-bar::-webkit-scrollbar { display: none; }
+.sister-label {
+  color: var(--muted);
+  margin-right: 2px;
+  font-weight: 700;
+  font-size: .7rem;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
 .sister-link {
   white-space: nowrap;
   padding: 3px 9px;
   border-radius: 999px;
   color: var(--muted);
   font-weight: 600;
+  flex: 0 0 auto;
 }
 .sister-link[data-active="true"] {
   color: var(--text);
