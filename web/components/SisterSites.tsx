@@ -1,7 +1,8 @@
 /**
  * Cross-site strip linking the sister projects (the "0 Series"). The same bar
  * lives at the top of every sibling site so they all point at one another.
- * MarketMover sits at the end as a cross-promo, with its mark.
+ * MarketMover sits at the end as a cross-promo, with its mark, followed by
+ * a link to the builder's portfolio.
  */
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -20,6 +21,11 @@ const MARKETMOVER = {
   label: "MarketMover",
   href: "https://www.marketmover.net?utm_source=mlb162-0&utm_medium=sister_bar&utm_campaign=crosspromo",
   logo: `${BASE}/marketmover-mark.png`,
+};
+
+const PORTFOLIO = {
+  label: "Daniel Tomaro",
+  href: "https://danieltomaro.com",
 };
 
 type SiteKey = "afl" | "nrl" | "mlb" | "nba" | "f1" | "football";
@@ -41,6 +47,15 @@ export default function SisterSites({ active }: { active: SiteKey }) {
       <a className="sister-link sister-mm" href={MARKETMOVER.href}>
         <img src={MARKETMOVER.logo} alt="" width={14} height={14} />
         {MARKETMOVER.label}
+      </a>
+      <span className="sister-sep" aria-hidden="true" />
+      <a
+        className="sister-link"
+        href={PORTFOLIO.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {PORTFOLIO.label}
       </a>
     </div>
   );
